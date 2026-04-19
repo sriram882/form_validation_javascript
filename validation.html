@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+<form onsubmit="return validate()">
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    Password: <input type="password" id="password"><br><br>
+    <p id="error" style="color:red;"></p>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+function validate() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+    let error = document.getElementById("error");
+
+    // Check empty
+    if (name == "" || email == "" || pass == "") {
+        error.innerHTML = "All fields are required";
+        return false;
+    }
+
+    // Email format check
+    if (!email.includes("@") || !email.includes(".")) {
+        error.innerHTML = "Invalid email format";
+        return false;
+    }
+
+    // Password length
+    if (pass.length < 6) {
+        error.innerHTML = "Password must be at least 6 characters";
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>
